@@ -1,0 +1,13 @@
+# Dependecies
+node_modules/
+dist/
+build/
+
+# Credentials / Environment Variables
+.env
+.env.local
+
+# Logs and system files
+*.log
+.DS_Store
+.vscode/
