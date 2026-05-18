@@ -7,7 +7,9 @@ export const getPosterUrl = (poster) => {
   if (poster.startsWith('http')) {
     return poster;
   }
-  const baseUrl = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000';
+  const baseUrl = import.meta.env.VITE_API_URL 
+    ? import.meta.env.VITE_API_URL.replace('/api', '') 
+    : (import.meta.env.DEV ? 'http://localhost:5000' : '');
   return `${baseUrl}${poster}`;
 };
 
