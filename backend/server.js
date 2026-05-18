@@ -1,7 +1,7 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
 const connectDB = require('./config/db');
 
 // Connect to Database
@@ -23,10 +23,21 @@ app.use('/api/movies', require('./routes/movieRoutes'));
 app.use('/api/bookings', require('./routes/bookingRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 
-// Root Endpoint / Health Check
-app.get('/', (req, res) => {
-  res.json({ message: 'Welcome to CineBook API!' });
-});
+// Serve static assets in production
+if (process.env.NODE_ENV === 'production') {
+  // Set static folder
+  app.use(express.static(path.join(__dirname, '../frontend/dist')));
+
+  // Direct all other requests to the frontend React build
+  app.get('*', (req, res) => {
+    res.sendFile(path.resolve(__dirname, '..', 'frontend', 'dist', 'index.html'));
+  });
+} else {
+  // Root Endpoint / Health Check
+  app.get('/', (req, res) => {
+    res.json({ message: 'Welcome to CineBook API!' });
+  });
+}
 
 // Global Error Handler Middleware
 app.use((err, req, res, next) => {
